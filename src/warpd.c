@@ -67,7 +67,8 @@ static void lock()
 	int fd;
 	char path[64];
 
-	sprintf(path, "/tmp/warpd_%d.lock", getuid());
+	//sprintf(path, "/tmp/warpd_%d.lock", getuid());
+	sprintf(path, "warpd.lock" );
 	fd = open(path, O_RDONLY|O_CREAT, 0600);
 
 	if (fd < 0) {
